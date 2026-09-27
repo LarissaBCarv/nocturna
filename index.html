@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Collors Brasil — estúdio de tatuagem em São José dos Campos</title>
+<meta name="description" content="Estúdio de tatuagem em São José dos Campos, com 17 anos de mercado e 10 tatuadores residentes. Monte seu orçamento e fale direto com o artista.">
+<meta property="og:title" content="Collors Brasil — estúdio de tatuagem em SJC">
+<meta property="og:description" content="17 anos de mercado, 10 tatuadores residentes. Monte seu orçamento em 1 minuto.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Barlow:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header class="capa">
+  <div class="wrap">
+    <img class="logo" src="img/logo.png" alt="Collors Brasil — Tattoo Graffiti" width="589" height="206">
+    <p class="selos"><span>tattoo · graffiti</span><span>17 anos de mercado</span><span>10 tatuadores residentes</span><span>São José dos Campos</span></p>
+    <div class="acoes">
+      <a class="btn btn-cheio" href="#orcamento">Montar meu orçamento</a>
+      <a class="btn" href="#artistas">Conhecer os artistas</a>
+    </div>
+  </div>
+</header>
+
+<div class="fio"></div>
+
+<main>
+  <section id="artistas">
+    <div class="wrap">
+      <h2>Os artistas da casa</h2>
+      <p class="intro">Cada tatuador tem seu traço e seus estilos. Escolha por quem você quer ser tatuado, e não só pelo estúdio.</p>
+      <div class="artistas" id="lista-artistas"></div>
+    </div>
+  </section>
+
+  <div class="fio"></div>
+
+  <section id="orcamento">
+    <div class="wrap duas">
+      <div>
+        <h2>Orçamento<br>em um minuto</h2>
+        <p class="intro">Preencha os campos e a mensagem chega pronta no WhatsApp do estúdio, com tudo o que o artista precisa saber para te passar o valor.</p>
+        <div class="passos">
+          <div class="passo"><b>01</b><p>Você preenche a ideia, o tamanho e o local do corpo.</p></div>
+          <div class="passo"><b>02</b><p>O WhatsApp abre com a mensagem montada.</p></div>
+          <div class="passo"><b>03</b><p>O estúdio responde com valor, prazo e agenda do artista.</p></div>
+        </div>
+      </div>
+
+      <form class="orcamento" id="form-orcamento">
+        <label class="campo">
+          <span>Seu nome</span>
+          <input type="text" id="nome" placeholder="como podemos te chamar" required>
+        </label>
+
+        <label class="campo">
+          <span>Artista</span>
+          <select id="artista"><option value="">Ainda não sei / quero indicação</option></select>
+        </label>
+
+        <label class="campo">
+          <span>Sua ideia</span>
+          <textarea id="ideia" placeholder="o que você quer tatuar" required></textarea>
+        </label>
+
+        <div class="dupla">
+          <label class="campo">
+            <span>Tamanho aproximado</span>
+            <input type="text" id="tamanho" placeholder="ex.: 15 cm">
+          </label>
+          <label class="campo">
+            <span>Local do corpo</span>
+            <input type="text" id="local" placeholder="ex.: antebraço">
+          </label>
+        </div>
+
+        <label class="campo">
+          <span>Preto e cinza ou colorida</span>
+          <select id="cor">
+            <option>Preto e cinza</option>
+            <option>Colorida</option>
+            <option>Ainda não decidi</option>
+          </select>
+        </label>
+
+        <label class="campo">
+          <span>Primeira tatuagem?</span>
+          <select id="primeira">
+            <option>Não, já tenho outras</option>
+            <option>Sim, é a primeira</option>
+          </select>
+        </label>
+
+        <p class="dica">Se tiver referência, é só mandar a imagem no WhatsApp depois que a conversa abrir.</p>
+
+        <button type="submit" class="btn btn-cheio" style="width:100%;cursor:pointer">Abrir no WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="fio"></div>
+
+  <section id="trabalhos" class="centro">
+    <div class="wrap">
+      <h2>Trabalhos da casa</h2>
+      <p class="intro">Realismo, blackwork, fine line, colorida. Cada peça feita sob medida para quem vai levar.</p>
+      <div class="galeria" id="lista-galeria"></div>
+      <div class="acoes" style="margin-top:28px">
+        <a class="btn" data-instagram href="https://www.instagram.com/collorsbrasil.sjc/" target="_blank" rel="noopener">Ver mais no Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="fio"></div>
+
+  <section id="visita">
+    <div class="wrap duas">
+      <div>
+        <h2>Onde estamos</h2>
+        <p class="endereco" id="endereco">Av. Dr. Ademar de Barros, 623</p>
+        <p class="intro" id="bairro" style="margin-bottom:18px">Jardim São Dimas · São José dos Campos</p>
+        <div class="acoes" style="justify-content:flex-start">
+          <a class="btn" id="link-mapa" href="#" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+      <div>
+        <h2 style="font-size:clamp(22px,4.4vw,30px)">Horários</h2>
+        <div id="lista-horarios"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="logo" style="width:min(300px,70%);margin:0 auto 14px" src="img/logo.png" alt="Collors Brasil">
+    <p style="margin:0">Estúdio de tatuagem · São José dos Campos</p>
+    <p class="nota">Página de demonstração criada por Larissa Borges a partir de informações públicas do estúdio. Endereço e horários conforme a ficha do Google; nomes dos artistas e contato conforme o perfil no Instagram. Faltam as fotos dos artistas e do portfólio, os estilos de cada tatuador e a confirmação do WhatsApp usado para orçamento.</p>
+  </div>
+</footer>
+
+<nav class="barra">
+  <a href="#artistas">Artistas</a>
+  <a href="#trabalhos">Trabalhos</a>
+  <a class="destaque" href="#orcamento">Orçamento</a>
+</nav>
+
+<script src="dados/conteudo.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

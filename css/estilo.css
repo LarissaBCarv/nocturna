@@ -1,85 +1,1298 @@
-:root{
-    --preto:#080808; --grafite:#141414; --ouro:#d9b45a; --ouro-claro:#f3dfa6; --ouro-escuro:#8d6c22;
-    --texto:#ece7dd; --texto-fraco:#9b948a; --linha:rgba(217,180,90,.22);
-    --display:'Cinzel Decorative', Georgia, serif;
-    --corpo:'Barlow', system-ui, sans-serif;
-    box-sizing:border-box; padding-top:env(safe-area-inset-top,0px);
-  }
-  @media (prefers-color-scheme: light){
-    :root:not([data-theme="dark"]){ --preto:#0b0b0b; }
-  }
-  *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
-  body{margin:0;background:var(--preto);color:var(--texto);font-family:var(--corpo);font-weight:300;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{width:min(1060px,100% - 36px);margin-inline:auto}
-  .ouro{background:linear-gradient(180deg,var(--ouro-claro),var(--ouro) 45%,var(--ouro-escuro));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .fio{height:1px;background:linear-gradient(90deg,transparent,var(--ouro),transparent);opacity:.6}
-  /* topo */
-  .capa{position:relative;text-align:center;padding:64px 0 52px;overflow:hidden}
-  .capa::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 0%,rgba(217,180,90,.16),transparent 70%)}
-  .capa .wrap{position:relative;z-index:1}
-  .logo{width:min(520px,88%);height:auto;margin:0 auto 26px;display:block;filter:drop-shadow(0 12px 36px rgba(217,180,90,.22))}
-  .brasao{width:132px;height:132px;border-radius:50%;margin:0 auto 26px;display:grid;place-items:center;
-    background:var(--grafite);border:2px solid transparent;
-    background-image:linear-gradient(var(--grafite),var(--grafite)),linear-gradient(140deg,#ff9a3c,#d9b45a,#b043c6);
-    background-origin:border-box;background-clip:content-box,border-box;padding:4px}
-  .brasao span{font-family:var(--display);font-weight:700;font-size:15px;line-height:1.15;letter-spacing:1px;text-align:center}
-  h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,8.6vw,66px);line-height:1.08;margin:0 0 16px;letter-spacing:1px}
-  .selos{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--texto-fraco);margin:0 0 30px}
-  .selos span::before{content:"✦ ";color:var(--ouro)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 30px;font-family:var(--corpo);font-weight:500;font-size:15px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:1px solid var(--ouro);color:var(--ouro)}
-  .btn-cheio{background:linear-gradient(180deg,var(--ouro-claro),var(--ouro));color:#1a1206;border-color:transparent;font-weight:600}
-  .acoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-  section{padding:70px 0}
-  h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,5.4vw,42px);line-height:1.15;margin:0 0 14px;letter-spacing:.5px}
-  .intro{color:var(--texto-fraco);max-width:56ch;margin:0 0 36px}
-  .centro{text-align:center}
-  .centro .intro{margin-inline:auto}
-  /* artistas */
-  .artistas{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
-  @media (min-width:700px){.artistas{grid-template-columns:repeat(4,1fr)}}
-  .artista{border:1px solid var(--linha);background:linear-gradient(180deg,var(--grafite),#0d0d0d);padding:0;text-align:center}
-  .artista .retrato{aspect-ratio:3/4;display:grid;place-items:center;color:#4d4941;font-size:12px;letter-spacing:2px;text-transform:uppercase;
-    background:radial-gradient(60% 50% at 50% 30%,rgba(217,180,90,.14),transparent 70%),#101010;border-bottom:1px solid var(--linha)}
-  .artista .nome{font-family:var(--display);font-weight:700;font-size:17px;padding:14px 8px 4px;letter-spacing:1px}
-  .artista .estilo{font-size:13px;color:var(--texto-fraco);padding:0 10px 16px}
-  /* orçamento */
-  .orcamento{border:1px solid var(--linha);background:var(--grafite);padding:32px 24px}
-  .campo{display:block;margin-bottom:18px}
-  .campo span{display:block;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--ouro);margin-bottom:8px}
-  .campo input,.campo select,.campo textarea{width:100%;background:#0c0c0c;border:1px solid var(--linha);color:var(--texto);
-    font-family:var(--corpo);font-size:16px;padding:13px 14px;border-radius:0}
-  .campo textarea{min-height:92px;resize:vertical}
-  .campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--ouro);outline-offset:1px}
-  .dupla{display:grid;gap:0 16px}
-  @media (min-width:640px){.dupla{grid-template-columns:1fr 1fr}}
-  .dica{font-size:13px;color:var(--texto-fraco);margin:-8px 0 22px}
-  /* passos */
-  .passos{display:grid;gap:22px;counter-reset:p}
-  @media (min-width:760px){.passos{grid-template-columns:repeat(3,1fr)}}
-  .passo{border-top:1px solid var(--ouro);padding-top:16px}
-  .passo b{font-family:var(--display);font-weight:700;font-size:26px;display:block;margin-bottom:6px}
-  .passo p{margin:0;color:var(--texto-fraco);font-size:15px}
-  /* galeria */
-  .galeria{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
-  @media (min-width:700px){.galeria{grid-template-columns:repeat(4,1fr)}}
-  .galeria div{aspect-ratio:1;border:1px solid var(--linha);display:grid;place-items:center;color:#4d4941;font-size:11px;letter-spacing:2px;text-transform:uppercase;
-    background:radial-gradient(70% 60% at 40% 30%,rgba(217,180,90,.1),transparent 70%),#0e0e0e}
-  /* visita */
-  .duas{display:grid;gap:30px}
-  @media (min-width:820px){.duas{grid-template-columns:1fr 1fr}}
-  .horario{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(236,231,221,.1);font-size:15px}
-  .horario:last-child{border-bottom:0}
-  .horario.hoje{color:var(--ouro)}
-  .endereco{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.3;margin:0 0 6px}
-  footer{border-top:1px solid var(--linha);padding:44px 0 120px;color:var(--texto-fraco);font-size:14px;text-align:center}
-  .nota{font-size:12px;color:#6f6a61;max-width:64ch;margin:22px auto 0;line-height:1.7}
-  .barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:#0b0b0b;border-top:1px solid var(--linha);padding-bottom:env(safe-area-inset-bottom,0px)}
-  .barra a{flex:1;text-align:center;padding:15px 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;color:var(--texto)}
-  .barra a.destaque{background:linear-gradient(180deg,var(--ouro-claro),var(--ouro));color:#1a1206;font-weight:600}
+/* ============================================================
+   NOCTURNA TATTOO STUDIO
+   Identidade visual: Gothic Luxury / Dark Editorial
+   ============================================================ */
 
-/* ---------- ajustes do projeto multiarquivo ---------- */
-.artista .retrato{position:relative;overflow:hidden}
-.artista .retrato img,.galeria img{width:100%;height:100%;object-fit:cover;display:block}
-.galeria div{overflow:hidden}
+/* ---------- VARIÁVEIS ---------- */
+
+:root {
+  --preto: #090908;
+  --preto-suave: #0e0d0b;
+  --grafite: #151411;
+  --grafite-claro: #1d1b17;
+
+  --ouro: #c5a15a;
+  --ouro-claro: #e7d09a;
+  --ouro-escuro: #80632e;
+
+  --texto: #eee9df;
+  --texto-fraco: #969087;
+
+  --linha: rgba(197, 161, 90, 0.22);
+
+  --display: "Cinzel", Georgia, serif;
+  --gothic: "UnifrakturMaguntia", Georgia, serif;
+  --corpo: "Barlow", Arial, sans-serif;
+
+  --transicao: 0.35s ease;
+
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+}
+
+body {
+  margin: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+
+  background: var(--preto);
+  color: var(--texto);
+
+  font-family: var(--corpo);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.7;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+body::selection {
+  background: var(--ouro);
+  color: var(--preto);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 44px));
+  margin-inline: auto;
+}
+
+.fio {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ouro-escuro),
+    transparent
+  );
+  opacity: 0.6;
+}
+
+.ouro {
+  background: linear-gradient(
+    135deg,
+    var(--ouro-claro),
+    var(--ouro),
+    var(--ouro-escuro)
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================
+   HEADER / HERO
+   ============================================================ */
+
+.capa {
+  min-height: 760px;
+  min-height: min(900px, 100svh);
+
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  background:
+    radial-gradient(
+      ellipse at 75% 40%,
+      rgba(197, 161, 90, 0.09),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 20% 80%,
+      rgba(197, 161, 90, 0.04),
+      transparent 40%
+    ),
+    var(--preto);
+}
+
+.capa::before {
+  content: "N";
+
+  position: absolute;
+  right: -70px;
+  top: 80px;
+
+  font-family: var(--gothic);
+  font-size: clamp(350px, 55vw, 760px);
+
+  line-height: 1;
+  color: rgba(197, 161, 90, 0.035);
+
+  pointer-events: none;
+}
+
+.capa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image: linear-gradient(
+    90deg,
+    transparent 49.9%,
+    rgba(197, 161, 90, 0.035) 50%,
+    transparent 50.1%
+  );
+
+  pointer-events: none;
+}
+
+.capa > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Navegação ---------- */
+
+.topo {
+  min-height: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid rgba(197, 161, 90, 0.13);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  text-decoration: none;
+}
+
+.marca-simbolo {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--ouro-escuro);
+
+  font-family: var(--gothic);
+  font-size: 32px;
+  color: var(--ouro-claro);
+}
+
+.marca-texto {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.menu a {
+  text-decoration: none;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+
+  color: var(--texto-fraco);
+
+  transition: color var(--transicao);
+}
+
+.menu a:hover {
+  color: var(--ouro-claro);
+}
+
+.menu .menu-cta {
+  padding: 12px 18px;
+
+  border: 1px solid var(--ouro-escuro);
+  color: var(--ouro-claro);
+}
+
+/* ---------- Conteúdo principal ---------- */
+
+.hero-conteudo {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.hero-texto {
+  max-width: 680px;
+}
+
+.sobretitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--ouro);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+
+  margin-bottom: 24px;
+}
+
+.sobretitulo > span {
+  display: inline-block;
+
+  width: 28px;
+  height: 1px;
+
+  background: var(--ouro);
+}
+
+h1 {
+  margin: 0;
+
+  font-family: var(--gothic);
+  font-size: clamp(78px, 11vw, 145px);
+  font-weight: 400;
+  line-height: 0.85;
+
+  letter-spacing: -2px;
+}
+
+h1 span {
+  color: var(--ouro);
+}
+
+.hero-descricao {
+  max-width: 470px;
+
+  margin: 32px 0;
+
+  color: var(--texto-fraco);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ---------- Botões ---------- */
+
+.btn {
+  min-height: 52px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  padding: 14px 24px;
+
+  border: 1px solid var(--ouro-escuro);
+
+  background: transparent;
+  color: var(--ouro-claro);
+
+  font-family: var(--corpo);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background var(--transicao),
+    color var(--transicao),
+    border-color var(--transicao),
+    transform var(--transicao);
+}
+
+.btn:hover {
+  border-color: var(--ouro);
+  background: rgba(197, 161, 90, 0.1);
+  transform: translateY(-2px);
+}
+
+.btn span {
+  font-size: 16px;
+}
+
+.btn-cheio {
+  background: linear-gradient(135deg, var(--ouro-claro), var(--ouro));
+
+  border-color: transparent;
+
+  color: #17130b;
+}
+
+.btn-cheio:hover {
+  background: var(--ouro-claro);
+  color: #17130b;
+}
+
+/* ---------- Assinatura do hero ---------- */
+
+.hero-assinatura {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--ouro);
+  font-size: 10px;
+  letter-spacing: 3px;
+
+  writing-mode: vertical-rl;
+}
+
+.assinatura-linha {
+  height: 65px;
+  width: 1px;
+
+  background: var(--ouro-escuro);
+}
+
+.hero-rodape {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 20px 0;
+
+  border-top: 1px solid var(--linha);
+
+  color: var(--texto-fraco);
+
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* ============================================================
+   MANIFESTO
+   ============================================================ */
+
+.manifesto {
+  padding: 120px 0;
+  text-align: center;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(197, 161, 90, 0.055),
+    transparent 65%
+  );
+}
+
+.manifesto-conteudo {
+  max-width: 760px;
+}
+
+.manifesto h2 {
+  margin: 0 auto 26px;
+
+  font-family: var(--display);
+  font-size: clamp(32px, 5vw, 55px);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.manifesto h2 span {
+  color: var(--ouro);
+}
+
+.manifesto p {
+  max-width: 610px;
+
+  margin: 0 auto;
+
+  color: var(--texto-fraco);
+  font-size: 16px;
+  line-height: 2;
+}
+
+.manifesto-assinatura {
+  display: block;
+
+  margin-top: 38px;
+
+  color: var(--ouro-escuro);
+
+  font-family: var(--gothic);
+  font-size: 42px;
+}
+
+/* ============================================================
+   SEÇÕES GERAIS
+   ============================================================ */
+
+section {
+  padding: 100px 0;
+}
+
+h2 {
+  margin: 0 0 16px;
+
+  font-family: var(--display);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.intro {
+  max-width: 490px;
+
+  margin: 0;
+
+  color: var(--texto-fraco);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.secao-topo {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 35px;
+
+  margin-bottom: 45px;
+}
+
+.secao-topo .intro {
+  max-width: 370px;
+  margin-bottom: 4px;
+}
+
+/* ============================================================
+   ARTISTAS
+   ============================================================ */
+
+.artistas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.artista {
+  overflow: hidden;
+
+  border: 1px solid var(--linha);
+  background: var(--grafite);
+
+  text-align: left;
+
+  transition:
+    transform var(--transicao),
+    border-color var(--transicao);
+}
+
+.artista:hover {
+  transform: translateY(-5px);
+  border-color: var(--ouro-escuro);
+}
+
+.artista-link {
+  display: block;
+  text-decoration: none;
+}
+
+.artista-link .artista {
+  height: 100%;
+}
+
+.artista .retrato {
+  position: relative;
+  overflow: hidden;
+
+  aspect-ratio: 4 / 4.8;
+
+  display: grid;
+  place-items: center;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(197, 161, 90, 0.14),
+      transparent 60%
+    ),
+    #11100e;
+
+  border-bottom: 1px solid var(--linha);
+}
+
+.artista .retrato::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.45));
+
+  pointer-events: none;
+}
+
+.artista .retrato img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  filter: grayscale(100%);
+  transition:
+    filter 0.5s ease,
+    transform 0.6s ease;
+}
+
+.artista:hover .retrato img {
+  filter: grayscale(35%);
+  transform: scale(1.04);
+}
+
+.retrato-placeholder {
+  font-family: var(--gothic);
+  font-size: 100px;
+  color: rgba(197, 161, 90, 0.5);
+}
+
+.artista .nome {
+  margin: 0;
+
+  padding: 19px 17px 4px;
+
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.artista .estilo {
+  margin: 0;
+
+  padding: 0 17px 20px;
+
+  color: var(--texto-fraco);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.artista-extra {
+  display: flex;
+  flex-direction: column;
+}
+
+.retrato-extra span {
+  font-family: var(--gothic);
+  font-size: 80px;
+  color: var(--ouro);
+}
+
+/* ============================================================
+   PORTFÓLIO / GALERIA
+   ============================================================ */
+
+#trabalhos {
+  background: var(--preto-suave);
+}
+
+.centro {
+  text-align: center;
+}
+
+.centro .sobretitulo {
+  justify-content: center;
+}
+
+.centro .intro {
+  margin: 0 auto 42px;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.galeria-item,
+.galeria-placeholder {
+  position: relative;
+  overflow: hidden;
+
+  aspect-ratio: 1 / 1;
+
+  border: 1px solid var(--linha);
+
+  background: var(--grafite);
+}
+
+.galeria-item img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  filter: grayscale(100%);
+  transition:
+    filter 0.5s ease,
+    transform 0.6s ease;
+}
+
+.galeria-item:hover img {
+  filter: grayscale(20%);
+  transform: scale(1.06);
+}
+
+.galeria-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(197, 161, 90, 0.12),
+      transparent 65%
+    ),
+    #11100e;
+}
+
+.galeria-placeholder::before {
+  content: "✳";
+
+  color: var(--ouro-escuro);
+  font-size: 34px;
+}
+
+.galeria-numero {
+  color: var(--ouro-escuro);
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.galeria-estilo {
+  color: var(--texto-fraco);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.galeria-acoes {
+  justify-content: center;
+  margin-top: 35px;
+}
+
+/* ============================================================
+   ORÇAMENTO
+   ============================================================ */
+
+#orcamento {
+  background: radial-gradient(
+    ellipse at 0% 50%,
+    rgba(197, 161, 90, 0.045),
+    transparent 50%
+  );
+}
+
+.duas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 55px;
+}
+
+.orcamento-info {
+  align-self: start;
+}
+
+.orcamento-info h2 {
+  font-family: var(--gothic);
+  font-size: clamp(55px, 7vw, 82px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.orcamento-info h2 span {
+  color: var(--ouro);
+}
+
+.orcamento-info .intro {
+  margin: 25px 0 38px;
+}
+
+/* Passos */
+
+.passos {
+  display: grid;
+  gap: 20px;
+}
+
+.passo {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid var(--linha);
+}
+
+.passo b {
+  color: var(--ouro);
+
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.passo p {
+  margin: 0;
+
+  color: var(--texto-fraco);
+  font-size: 14px;
+}
+
+/* Formulário */
+
+.orcamento {
+  padding: 35px;
+
+  border: 1px solid var(--linha);
+
+  background:
+    linear-gradient(145deg, rgba(197, 161, 90, 0.035), transparent 35%),
+    var(--grafite);
+}
+
+.form-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 35px;
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid var(--linha);
+
+  color: var(--ouro);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.form-decoracao {
+  font-size: 25px;
+}
+
+.campo {
+  display: block;
+  margin-bottom: 21px;
+}
+
+.campo span {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: var(--ouro);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+
+  min-height: 49px;
+
+  padding: 13px 14px;
+
+  border: 1px solid rgba(197, 161, 90, 0.16);
+  border-radius: 0;
+
+  background: #0c0b09;
+  color: var(--texto);
+
+  font-family: var(--corpo);
+  font-size: 14px;
+
+  outline: none;
+
+  transition: border-color var(--transicao);
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: #68645d;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--ouro);
+}
+
+.campo textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.campo select {
+  cursor: pointer;
+}
+
+.dupla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 16px;
+}
+
+.dica {
+  margin: 0 0 24px;
+
+  color: var(--texto-fraco);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.orcamento button {
+  width: 100%;
+}
+
+.form-privacidade {
+  display: block;
+
+  margin-top: 18px;
+
+  color: #777167;
+
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+/* ============================================================
+   LOCALIZAÇÃO / HORÁRIOS
+   ============================================================ */
+
+#visita {
+  background: var(--preto-suave);
+}
+
+.endereco {
+  margin: 28px 0 8px;
+
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.visita-acoes {
+  margin-top: 28px;
+}
+
+.horarios-container {
+  padding: 28px;
+
+  border: 1px solid var(--linha);
+  background: var(--grafite);
+}
+
+.titulo-horarios {
+  margin-bottom: 22px;
+  font-size: 28px;
+}
+
+.horario {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 13px 0;
+
+  border-bottom: 1px solid rgba(238, 233, 223, 0.08);
+
+  color: var(--texto-fraco);
+  font-size: 13px;
+}
+
+.horario:last-child {
+  border-bottom: 0;
+}
+
+.horario.hoje {
+  color: var(--ouro-claro);
+}
+
+.horario.hoje span:last-child {
+  font-weight: 600;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+footer {
+  padding: 75px 0 35px;
+
+  border-top: 1px solid var(--linha);
+
+  background: #080807;
+
+  text-align: center;
+}
+
+.footer-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-simbolo {
+  width: 75px;
+  height: 75px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--ouro-escuro);
+
+  color: var(--ouro);
+  font-family: var(--gothic);
+  font-size: 62px;
+  line-height: 1;
+}
+
+.footer-nome {
+  margin-top: 17px;
+
+  color: var(--texto);
+
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 5px;
+}
+
+.footer-subtitulo {
+  margin-top: 5px;
+
+  color: var(--ouro);
+
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+.footer-frase {
+  margin: 25px 0 55px;
+
+  color: var(--texto-fraco);
+
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.footer-final {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(197, 161, 90, 0.12);
+
+  color: #716b61;
+
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+/* ============================================================
+   NAVEGAÇÃO MOBILE
+   ============================================================ */
+
+.barra {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 30;
+
+  display: none;
+
+  background: rgba(12, 11, 9, 0.97);
+
+  border-top: 1px solid var(--linha);
+
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  backdrop-filter: blur(15px);
+}
+
+.barra a {
+  flex: 1;
+
+  padding: 16px 8px;
+
+  color: var(--texto);
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.barra a.destaque {
+  background: linear-gradient(135deg, var(--ouro-claro), var(--ouro));
+
+  color: #17130b;
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+
+/* Tablets */
+
+@media (min-width: 700px) {
+  .artistas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .galeria {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .dupla {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 820px) {
+  .duas {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .passos {
+    max-width: 490px;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1050px) {
+  .artistas {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .hero-conteudo {
+    min-height: 520px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 699px) {
+  .wrap {
+    width: calc(100% - 36px);
+  }
+
+  .capa {
+    min-height: 720px;
+    min-height: 95svh;
+  }
+
+  .topo {
+    min-height: 80px;
+  }
+
+  .marca-texto {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .hero-conteudo {
+    padding-top: 90px;
+    padding-bottom: 75px;
+  }
+
+  .hero-texto {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: clamp(75px, 18vw, 115px);
+  }
+
+  .hero-descricao {
+    max-width: 360px;
+    font-size: 15px;
+  }
+
+  .hero-assinatura {
+    display: none;
+  }
+
+  .hero-rodape {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  section {
+    padding: 75px 0;
+  }
+
+  .manifesto {
+    padding: 85px 0;
+  }
+
+  .secao-topo {
+    display: block;
+    margin-bottom: 30px;
+  }
+
+  .secao-topo .intro {
+    margin-top: 15px;
+  }
+
+  .artistas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .artista .nome {
+    font-size: 14px;
+    padding: 13px 10px 4px;
+  }
+
+  .artista .estilo {
+    font-size: 11px;
+    padding: 0 10px 15px;
+  }
+
+  .retrato-placeholder {
+    font-size: 75px;
+  }
+
+  .galeria {
+    gap: 8px;
+  }
+
+  .duas {
+    gap: 45px;
+  }
+
+  .orcamento {
+    padding: 25px 19px;
+  }
+
+  .orcamento-info h2 {
+    font-size: 65px;
+  }
+
+  .passos {
+    gap: 17px;
+  }
+
+  .footer-final {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .barra {
+    display: flex;
+  }
+
+  footer {
+    padding-bottom: 115px;
+  }
+}
+
+/* Telas muito pequenas */
+
+@media (max-width: 380px) {
+  .acoes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .acoes .btn {
+    width: 100%;
+  }
+
+  .artistas {
+    gap: 8px;
+  }
+
+  .orcamento {
+    padding: 20px 14px;
+  }
+
+  .hero-rodape span:first-child {
+    max-width: 210px;
+  }
+}
+
+/* Acessibilidade: movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

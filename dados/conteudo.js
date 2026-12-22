@@ -1,48 +1,65 @@
 /* =====================================================================
-   CONTEUDO DO SITE - COLLORS BRASIL
+   CONTEUDO DO SITE - NOCTURNA TATTOO STUDIO
    ---------------------------------------------------------------------
-   Este e o unico arquivo que precisa ser editado no dia a dia.
-   Altere o texto entre aspas, salve e suba o arquivo.
-   Mantenha as aspas e as virgulas no lugar.
+   Projeto demonstrativo para portfólio.
+   Todos os dados, artistas e informações são fictícios.
    ===================================================================== */
 
 window.CONTEUDO = {
-
   /* ---------- Tatuadores da casa ---------- */
-  /* foto: nome de um arquivo dentro da pasta img/ (ex.: "sasha.jpg").  */
-  /*       Deixe "" para aparecer um fundo neutro.                      */
   artistas: [
-    { nome: "Nat",      estilo: "estilos a preencher", foto: "", instagram: "" },
-    { nome: "Lucas",    estilo: "estilos a preencher", foto: "", instagram: "" },
-    { nome: "Sasha",    estilo: "estilos a preencher", foto: "", instagram: "" },
-    { nome: "Markinho", estilo: "estilos a preencher", foto: "", instagram: "" },
-    { nome: "Júlio",    estilo: "estilos a preencher", foto: "", instagram: "" },
-    { nome: "Jonnys",   estilo: "estilos a preencher", foto: "", instagram: "" },
-    { nome: "Cravo",    estilo: "estilos a preencher", foto: "", instagram: "" }
+    {
+      nome: "Damien",
+      estilo: "Blackwork · Dark Art",
+      foto: "",
+      instagram: "",
+    },
+    {
+      nome: "Valentina",
+      estilo: "Fine Line · Ornamental",
+      foto: "",
+      instagram: "",
+    },
+    {
+      nome: "Raven",
+      estilo: "Realismo · Black and Grey",
+      foto: "",
+      instagram: "",
+    },
+    {
+      nome: "Ezra",
+      estilo: "Neo Traditional · Dark Art",
+      foto: "",
+      instagram: "",
+    },
+    {
+      nome: "Morrigan",
+      estilo: "Ornamental · Blackwork",
+      foto: "",
+      instagram: "",
+    },
   ],
 
   /* ---------- Galeria de trabalhos ---------- */
-  /* Coloque as imagens na pasta img/ e liste os nomes aqui.            */
-  /* Deixe a lista vazia [] para aparecerem os espaços neutros.         */
   galeria: [],
 
-  /* ---------- Horários (0 = domingo) ---------- */
+  /* ---------- Horários de funcionamento ---------- */
   horarios: [
-    { dia: "Domingo", texto: "10h às 20h" },
-    { dia: "Segunda", texto: "9h às 23h" },
-    { dia: "Terça",   texto: "9h às 23h" },
-    { dia: "Quarta",  texto: "9h às 23h" },
-    { dia: "Quinta",  texto: "9h às 23h" },
-    { dia: "Sexta",   texto: "9h às 23h" },
-    { dia: "Sábado",  texto: "10h às 20h" }
+    { dia: "Domingo", texto: "Fechado" },
+    { dia: "Segunda", texto: "10h às 19h" },
+    { dia: "Terça", texto: "10h às 19h" },
+    { dia: "Quarta", texto: "10h às 19h" },
+    { dia: "Quinta", texto: "10h às 20h" },
+    { dia: "Sexta", texto: "10h às 20h" },
+    { dia: "Sábado", texto: "10h às 18h" },
   ],
 
   /* ---------- Dados do estúdio ---------- */
   estudio: {
-    endereco: "Av. Dr. Ademar de Barros, 623",
-    bairro: "Jardim São Dimas · São José dos Campos",
-    mapa: "https://maps.google.com/?q=Av.+Dr.+Ademar+de+Barros,+623+-+Jardim+S%C3%A3o+Dimas,+S%C3%A3o+Jos%C3%A9+dos+Campos",
-    whatsapp: "5512982687470",       // numero que recebe os orcamentos
-    instagram: "https://www.instagram.com/collorsbrasil.sjc/"
-  }
+    endereco: "Endereço demonstrativo",
+    bairro: "São José dos Campos · São Paulo",
+    mapa: "",
+    whatsapp: "",
+    instagram: "",
+  },
 };

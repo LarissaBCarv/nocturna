@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+
+    <meta name="robots" content="noindex, nofollow" />
+
+    <title>NOCTURNA — Tattoo Studio</title>
+
+    <meta
+      name="description"
+      content="NOCTURNA Tattoo Studio. Arte na pele, identidade na essência. Conheça nossos artistas, explore estilos e solicite seu orçamento."
+    />
+
+    <meta property="og:title" content="NOCTURNA — Tattoo Studio" />
+    <meta
+      property="og:description"
+      content="Arte na pele. Identidade na essência. Conheça a NOCTURNA Tattoo Studio."
+    />
+    <meta property="og:type" content="website" />
+    <!-- TROQUE pelo endereço publicado na Vercel (precisa ser o link completo) -->
+    <meta
+      property="og:image"
+      content="https://SEU-ENDERECO.vercel.app/img/og.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="img/logo-web.png" />
+
+    <meta name="theme-color" content="#0b0a09" />
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;500;600;700;800&family=Barlow:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+
+  <body>
+    <!-- ================= HEADER / HERO ================= -->
+
+    <header class="capa" id="inicio">
+      <nav class="topo wrap">
+        <a href="#inicio" class="marca">
+          <span class="marca-simbolo" data-inicial>N</span>
+          <span class="marca-texto" data-nome>NOCTURNA</span>
+        </a>
+
+        <div class="menu">
+          <a href="#artistas">Artistas</a>
+          <a href="#trabalhos">Portfólio</a>
+          <a href="#visita">O estúdio</a>
+          <a href="#orcamento" class="menu-cta">Agendar sessão</a>
+        </div>
+      </nav>
+
+      <div class="hero-conteudo wrap">
+        <div class="hero-texto">
+          <span class="sobretitulo">
+            <span></span>
+            TATTOO STUDIO ·
+            <span data-cidade data-caixa-alta>SÃO JOSÉ DOS CAMPOS</span>
+          </span>
+
+          <h1>
+            Sua pele.<br />
+            <span>sua história.</span>
+          </h1>
+
+          <p class="hero-descricao">
+            Mais do que tinta, uma expressão de identidade. Criamos tatuagens
+            autorais que transformam ideias em arte permanente.
+          </p>
+
+          <div class="acoes">
+            <a class="btn btn-cheio" href="#orcamento">
+              Solicitar orçamento
+              <span>↗</span>
+            </a>
+
+            <a class="btn" href="#trabalhos"> Explorar portfólio </a>
+          </div>
+        </div>
+
+        <div class="hero-assinatura">
+          <span class="assinatura-linha"></span>
+          <span>EST. MMXXVI</span>
+          <span class="assinatura-linha"></span>
+        </div>
+      </div>
+
+      <div class="hero-rodape wrap">
+        <span>ARTE SEM REGRAS. IDENTIDADE SEM LIMITES.</span>
+        <span>01 — 05</span>
+      </div>
+    </header>
+
+    <div class="fio"></div>
+
+    <main>
+      <!-- ================= CONCEITO ================= -->
+
+      <section class="manifesto">
+        <div class="wrap manifesto-conteudo">
+          <span class="sobretitulo">NOSSA ESSÊNCIA</span>
+
+          <h2>
+            Não seguimos tendências.<br />
+            <span>Criamos marcas.</span>
+          </h2>
+
+          <p>
+            Acreditamos que cada tatuagem carrega uma história, um sentimento ou
+            uma parte de quem você é. Nosso trabalho é transformar essa
+            expressão em arte, respeitando sua individualidade em cada detalhe.
+          </p>
+
+          <img class="manifesto-logo" id="logo-manifesto" alt="" hidden />
+          <span class="manifesto-assinatura" id="assinatura-nome" data-nome
+            >NOCTURNA</span
+          >
+        </div>
+      </section>
+
+      <div class="fio"></div>
+
+      <!-- ================= ARTISTAS ================= -->
+
+      <section id="artistas">
+        <div class="wrap">
+          <div class="secao-topo">
+            <div>
+              <span class="sobretitulo">MÃOS QUE CRIAM</span>
+              <h2>Artistas da casa</h2>
+            </div>
+
+            <p class="intro">
+              Diferentes estilos, diferentes perspectivas. Uma mesma paixão pela
+              arte na pele.
+            </p>
+          </div>
+
+          <div class="artistas" id="lista-artistas"></div>
+        </div>
+      </section>
+
+      <div class="fio"></div>
+
+      <!-- ================= PORTFÓLIO ================= -->
+
+      <section id="trabalhos" class="centro">
+        <div class="wrap">
+          <span class="sobretitulo">ARTE QUE PERMANECE</span>
+
+          <h2>Portfólio</h2>
+
+          <p class="intro">
+            Cada projeto começa com uma ideia e ganha vida através de um traço
+            único.
+          </p>
+
+          <div class="galeria" id="lista-galeria"></div>
+
+          <div class="acoes galeria-acoes" id="acoes-instagram">
+            <a
+              class="btn"
+              data-instagram
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Acompanhar o estúdio ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="fio"></div>
+
+      <!-- ================= ORÇAMENTO ================= -->
+
+      <section id="orcamento">
+        <div class="wrap duas">
+          <div class="orcamento-info">
+            <span class="sobretitulo">VAMOS CRIAR ALGO ÚNICO?</span>
+
+            <h2>
+              Sua próxima<br />
+              <span>obra começa aqui.</span>
+            </h2>
+
+            <p class="intro">
+              Conte um pouco sobre sua ideia. Nossa equipe vai entender o
+              conceito e direcionar você ao artista ideal.
+            </p>
+
+            <div class="passos">
+              <div class="passo">
+                <b>01</b>
+                <p>Compartilhe sua ideia, referências e expectativas.</p>
+              </div>
+
+              <div class="passo">
+                <b>02</b>
+                <p>Escolha um artista ou receba uma indicação.</p>
+              </div>
+
+              <div class="passo">
+                <b>03</b>
+                <p>Receba as informações para iniciar seu projeto.</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="orcamento" id="form-orcamento">
+            <div class="form-cabecalho">
+              <span>01 / NOVO PROJETO</span>
+              <span class="form-decoracao">✳</span>
+            </div>
+
+            <label class="campo">
+              <span>SEU NOME</span>
+              <input
+                type="text"
+                id="nome"
+                placeholder="Como podemos te chamar?"
+                required
+              />
+            </label>
+
+            <label class="campo">
+              <span>ARTISTA</span>
+              <select id="artista">
+                <option value="">Ainda não sei / Quero indicação</option>
+              </select>
+            </label>
+
+            <label class="campo">
+              <span>SUA IDEIA</span>
+              <textarea
+                id="ideia"
+                placeholder="Descreva a tatuagem que você imagina..."
+                required
+              ></textarea>
+            </label>
+
+            <div class="dupla">
+              <label class="campo">
+                <span>TAMANHO</span>
+                <input type="text" id="tamanho" placeholder="Ex.: 15 cm" />
+              </label>
+
+              <label class="campo">
+                <span>LOCAL DO CORPO</span>
+                <input type="text" id="local" placeholder="Ex.: Antebraço" />
+              </label>
+            </div>
+
+            <label class="campo">
+              <span>ESTILO DE COR</span>
+              <select id="cor">
+                <option>Preto e cinza</option>
+                <option>Colorida</option>
+                <option>Ainda não decidi</option>
+              </select>
+            </label>
+
+            <label class="campo">
+              <span>PRIMEIRA TATUAGEM?</span>
+              <select id="primeira">
+                <option>Não, já tenho outras</option>
+                <option>Sim, é a primeira</option>
+              </select>
+            </label>
+
+            <p class="dica">
+              Possui referências visuais? Você poderá enviá-las durante a
+              conversa.
+            </p>
+
+            <button type="submit" class="btn btn-cheio">
+              Enviar solicitação
+              <span>↗</span>
+            </button>
+
+            <span class="form-privacidade">
+              SEU PROJETO MERECE ATENÇÃO A CADA DETALHE.
+            </span>
+          </form>
+        </div>
+      </section>
+
+      <div class="fio"></div>
+
+      <!-- ================= VISITA ================= -->
+
+      <section id="visita">
+        <div class="wrap duas">
+          <div>
+            <span class="sobretitulo">VENHA NOS CONHECER</span>
+
+            <h2>Um espaço<br />para criar.</h2>
+
+            <p class="endereco" id="endereco">Endereço demonstrativo</p>
+
+            <p class="intro" id="bairro">São José dos Campos · São Paulo</p>
+
+            <div class="acoes visita-acoes" id="acoes-mapa">
+              <a
+                class="btn"
+                id="link-mapa"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Como chegar ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="horarios-container">
+            <span class="sobretitulo">ESTAMOS À SUA ESPERA</span>
+
+            <h2 class="titulo-horarios">Horários</h2>
+
+            <div id="lista-horarios"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+      <div class="wrap">
+        <div class="footer-marca">
+          <img class="footer-logo" id="footer-logo" alt="" hidden />
+
+          <span class="footer-simbolo" id="footer-simbolo" data-inicial>N</span>
+
+          <span class="footer-nome" id="footer-nome" data-nome>NOCTURNA</span>
+
+          <span class="footer-subtitulo" id="footer-subtitulo"
+            >TATTOO STUDIO</span
+          >
+        </div>
+
+        <p class="footer-frase">ARTE NA PELE. IDENTIDADE NA ESSÊNCIA.</p>
+
+        <div class="footer-final">
+          <span>© 2026 <span data-nome>NOCTURNA</span></span>
+
+          <span
+            ><span data-cidade data-caixa-alta>SÃO JOSÉ DOS CAMPOS</span> ·
+            <span data-uf>SP</span></span
+          >
+
+          <span>PROJETO DEMONSTRATIVO · IMAGENS ILUSTRATIVAS</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= NAVEGAÇÃO MOBILE ================= -->
+
+    <nav class="barra">
+      <a href="#artistas">Artistas</a>
+
+      <a href="#trabalhos">Portfólio</a>
+
+      <a class="destaque" href="#orcamento">Orçamento</a>
+    </nav>
+
+    <!-- Scripts -->
+
+    <script src="dados/conteudo.js"></script>
+    <script src="js/site.js"></script>
+  </body>
+</html>
